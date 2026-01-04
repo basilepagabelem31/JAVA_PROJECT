@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SGB | Connexion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background: #0f172a; }
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .input-premium { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .input-premium:focus { border-color: #3b82f6; background: rgba(255, 255, 255, 0.1); outline: none; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="glass-card w-full max-w-md p-10 rounded-[40px] shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/30 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 text-center">
+            <div class="text-3xl font-black text-white mb-2">Bienvenue<span class="text-blue-500">.</span></div>
+            <p class="text-slate-400 mb-10">Accédez à votre espace SGB</p>
+
+            <form th:action="@{/login}" method="post" class="space-y-6">
+                <div class="text-left">
+                    <label class="text-sm font-semibold text-slate-300 ml-2 mb-2 block">Identifiant ou Matricule</label>
+                    <input type="text" name="username" class="input-premium w-full px-6 py-4 rounded-2xl text-white" placeholder="Entrez votre ID...">
+                </div>
+
+                <div class="text-left">
+                    <label class="text-sm font-semibold text-slate-300 ml-2 mb-2 block">Mot de passe</label>
+                    <input type="password" name="password" class="input-premium w-full px-6 py-4 rounded-2xl text-white" placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-2xl shadow-lg shadow-blue-500/30 transition-all duration-300 hover:scale-[1.02]">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="mt-8 pt-8 border-t border-white/10">
+                <p class="text-slate-500 text-sm">Vous n'avez pas de compte ? <a href="#" class="text-blue-400 font-bold hover:underline">S'inscrire</a></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

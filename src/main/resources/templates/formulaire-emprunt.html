@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SGB | Nouveau Prêt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>body { background: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white/5 backdrop-blur-xl border border-white/10 w-full max-w-2xl rounded-[40px] p-10 shadow-2xl text-white">
+        <header class="text-center mb-10">
+            <h2 class="text-3xl font-black">Enregistrer un Prêt</h2>
+        </header>
+
+        <form th:action="@{/emprunts/valider}" th:object="${emprunt}" method="post" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label class="text-[10px] uppercase font-bold text-slate-400 mb-2 ml-2">Adhérent</label>
+                    <select th:field="*{adherent.numAdherent}" required class="bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="" class="text-black">-- Choisir --</option>
+                        <option th:each="a : ${tousLesAdherents}" th:value="${a.numAdherent}" th:text="${a.nom + ' ' + a.prenom}" class="text-black"></option>
+                    </select>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-[10px] uppercase font-bold text-slate-400 mb-2 ml-2">Livre</label>
+                    <select th:field="*{livre.isbn}" required class="bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="" class="text-black">-- Choisir --</option>
+                        <option th:each="l : ${livres}" th:value="${l.isbn}" th:text="${l.titre}" th:selected="${livreSelectionne != null && l.isbn == livreSelectionne.isbn}" class="text-black"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input type="date" th:field="*{dateEmprunt}" required class="bg-white/5 border border-white/10 p-4 rounded-2xl">
+                <input type="date" th:field="*{dateRetour}" required class="bg-white/5 border border-white/10 p-4 rounded-2xl">
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 py-5 rounded-2xl font-black hover:bg-blue-700 transition">CONFIRMER</button>
+        </form>
+    </div>
+</body>
+</html>

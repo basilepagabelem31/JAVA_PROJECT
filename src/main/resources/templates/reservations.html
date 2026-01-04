@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SGB | File d'attente des Réservations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="sticky top-0 z-50 px-10 py-4 bg-white/80 backdrop-blur-md border-b flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-3">
+            <a href="/dashboard" class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white shadow-lg">
+                <i class="fas fa-home"></i>
+            </a>
+            <span class="text-xl font-black text-slate-800">File d'<span class="text-orange-500">Attente</span></span>
+        </div>
+    </nav>
+
+    <main class="p-10 max-w-6xl mx-auto">
+        <div class="mb-10">
+            <h2 class="text-3xl font-black text-slate-900">Réservations actives</h2>
+            <p class="text-slate-500 font-medium">Gérez les priorités sur les ouvrages très demandés.</p>
+        </div>
+
+        <div class="bg-white rounded-[35px] shadow-sm border border-slate-100 overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-slate-50 border-b">
+                    <tr>
+                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Adhérent</th>
+                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Livre réservé</th>
+                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Date Demande</th>
+                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Statut</th>
+                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                    <tr th:each="r : ${reservations}" class="hover:bg-slate-50 transition">
+                        <td class="px-8 py-6">
+                            <span class="font-bold text-slate-800" th:text="${r.adherent.prenom} + ' ' + ${r.adherent.nom}"></span>
+                        </td>
+                        <td class="px-8 py-6 font-bold text-orange-600" th:text="${r.livre.titre}"></td>
+                        <td class="px-8 py-6 text-slate-500 text-sm" th:text="${#dates.format(r.dateReservation, 'dd/MM/yyyy')}"></td>
+                        <td class="px-8 py-6">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-[10px] font-black uppercase" th:text="${r.statut}">ACTIVE</span>
+                        </td>
+                        <td class="px-8 py-6 text-center">
+                            <a th:href="@{/reservations/annuler/{id}(id=${r.id})}" class="text-red-400 hover:text-red-600 transition" title="Annuler la réservation">
+                                <i class="fas fa-times-circle text-xl"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${reservations == null || reservations.empty}">
+                        <td colspan="5" class="px-8 py-10 text-center text-slate-400 font-medium italic">
+                            Aucune réservation en attente.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

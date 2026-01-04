@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SGB | Fiche Ouvrage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 bg-slate-900">
+
+    <div class="bg-white rounded-[40px] w-full max-w-lg p-12 shadow-2xl">
+        <header class="text-center mb-8">
+            <h2 class="text-3xl font-black text-slate-900 mb-2" 
+                th:text="${livre.isbn == null || livre.isbn == '' ? 'Ajouter un Livre' : 'Modifier le Livre'}"></h2>
+            <p class="text-slate-400 text-sm italic">Gestion du catalogue et des exemplaires</p>
+        </header>
+        
+        <form th:action="@{/livres/enregistrer}" th:object="${livre}" method="post" class="space-y-6">
+            
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-slate-400 ml-4">Code ISBN (Identifiant unique)</label>
+                <input type="text" th:field="*{isbn}" 
+                       th:readonly="${livre.isbn != null and livre.isbn != ''}" 
+                       placeholder="Ex: 978-2-07-040850-4" required 
+                       class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none font-mono">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-slate-400 ml-4">Titre de l'ouvrage</label>
+                <input type="text" th:field="*{titre}" placeholder="Nom du livre" required 
+                       class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-slate-400 ml-4">Nom de l'Auteur</label>
+                <input type="text" th:field="*{nomAuteur}" placeholder="Écrivez le nom de l'auteur ici..." required 
+                       class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-400 ml-4">Date de publication</label>
+                    <input type="date" th:field="*{annee_publication}" required 
+                           class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-400 ml-4">Stock (Exemplaires)</label>
+                    <input type="number" th:field="*{nombreExemplaires}" min="1" required 
+                           class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <div class="pt-6 grid grid-cols-2 gap-4">
+                <button type="submit" class="bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg hover:bg-blue-700 transition-all active:scale-95">
+                    <i class="fas fa-save mr-2"></i>Enregistrer
+                </button>
+                <a th:href="@{/catalogue}" class="bg-slate-100 text-slate-500 font-bold py-4 rounded-2xl text-center hover:bg-slate-200 transition-all">
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

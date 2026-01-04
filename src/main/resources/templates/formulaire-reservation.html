@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SGB | Créer une Réservation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white rounded-[40px] w-full max-w-lg p-12 shadow-2xl">
+        <h2 class="text-2xl font-black text-slate-900 mb-8 text-center">Placer une Réservation</h2>
+        
+        <form th:action="@{/reserver/valider}" method="post" class="space-y-6">
+            <div class="p-6 bg-orange-50 rounded-3xl border border-orange-100">
+                <p class="text-[10px] font-black text-orange-400 uppercase mb-1">Ouvrage concerné</p>
+                <p class="text-orange-900 font-bold text-lg" th:text="${livre.titre}"></p>
+                <input type="hidden" name="livre.isbn" th:value="${livre.isbn}">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-black text-slate-400 uppercase ml-4">Adhérent qui réserve</label>
+                <select name="adherent.numAdherent" required class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-orange-500 outline-none font-bold text-slate-700">
+                    <option value="" disabled selected>Choisir un membre...</option>
+                    <option th:each="a : ${adherents}" th:value="${a.numAdherent}" th:text="${a.prenom} + ' ' + ${a.nom}"></option>
+                </select>
+            </div>
+
+            <div class="pt-6 flex flex-col space-y-4">
+                <button type="submit" class="w-full bg-orange-500 text-white font-black py-4 rounded-2xl shadow-lg hover:bg-orange-600 transition">Confirmer la réservation</button>
+                <a href="/catalogue" class="text-center text-slate-400 font-bold hover:text-slate-600 transition">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
