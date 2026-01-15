@@ -2,51 +2,77 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>SGB | Gestion des Auteurs</title>
+    <title>SGB | Gestion Auteurs</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
-    </style>
 </head>
 <body class="bg-slate-50 min-h-screen">
-
-    <nav class="sticky top-0 z-50 px-10 py-4 bg-white/80 backdrop-blur-md border-b flex justify-between items-center shadow-sm">
+    <nav class="sticky top-0 z-50 px-10 py-4 bg-white/80 backdrop-blur-md border-b flex justify-between items-center">
         <div class="flex items-center space-x-3">
-            <a href="/dashboard" class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white"><i class="fas fa-home"></i></a>
-            <span class="text-xl font-black text-slate-800">Base <span class="text-blue-600">Auteurs</span></span>
+            <a th:href="@{/dashboard}" class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white"><i class="fas fa-arrow-left"></i></a>
+            <span class="text-xl font-black text-slate-800">Gestion des <span class="text-blue-600">Auteurs</span></span>
         </div>
-        <a href="/auteurs/nouveau" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20">
-            <i class="fas fa-plus mr-2"></i> Ajouter un auteur
+        <a th:href="@{/auteurs/nouveau}" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20">
+            <i class="fas fa-plus mr-2"></i> Nouvel Auteur
         </a>
     </nav>
 
-    <main class="p-10 max-w-5xl mx-auto">
-        <div class="bg-white rounded-[35px] shadow-sm border border-slate-100 overflow-hidden">
+    <main class="p-10 max-w-6xl mx-auto">
+        <div class="bg-white rounded-[32px] shadow-sm border border-slate-100 overflow-hidden">
             <table class="w-full text-left">
-                <thead class="bg-slate-50 border-b">
+                <thead class="bg-slate-50 border-b border-slate-100">
                     <tr>
-                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Identifiant</th>
-                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Nom de l'auteur</th>
-                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Nationalité</th>
-                        <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase text-center">Actions</th>
+                        <th class="px-8 py-5 font-black text-slate-400 text-xs uppercase tracking-widest">Identifiant</th>
+                        <th class="px-8 py-5 font-black text-slate-400 text-xs uppercase tracking-widest">Nom Complet</th>
+                        <th class="px-8 py-5 font-black text-slate-400 text-xs uppercase tracking-widest">Nationalité</th>
+                        <th class="px-8 py-5 font-black text-slate-400 text-xs uppercase tracking-widest text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-50">
-                    <tr th:each="aut : ${auteurs}" class="hover:bg-slate-50 transition">
-                        <td class="px-8 py-6 font-mono text-blue-600 font-bold text-sm" th:text="${aut.identifiant}"></td>
-                        <td class="px-8 py-6 text-slate-800 font-bold" th:text="${aut.nom}"></td>
-                        <td class="px-8 py-6 text-slate-500" th:text="${aut.nationalite}"></td>
-                        <td class="px-8 py-6 flex justify-center space-x-3">
-                            <a th:href="@{/auteurs/supprimer/{id}(id=${aut.identifiant})}" onclick="return confirm('Supprimer cet auteur ?')" class="text-red-400 hover:text-red-600 transition">
-                                <i class="fas fa-trash"></i>
-                            </a>
+                    <tr th:each="a : ${auteurs}" class="hover:bg-slate-50/50 transition">
+                        <td class="px-8 py-6 font-mono text-sm text-blue-600" th:text="${a.identifiant}">ID</td>
+                        <td class="px-8 py-6 font-bold text-slate-800" th:text="${a.nom}">Nom</td>
+                        <td class="px-8 py-6">
+                            <span class="bg-slate-100 px-3 py-1 rounded-full text-xs font-bold text-slate-600" th:text="${a.nationalite}">Nat</span>
+                        </td>
+                        <td class="px-8 py-6 text-right space-x-2">
+                            <a th:href="@{/auteurs/modifier/{id}(id=${a.identifiant})}" class="text-blue-500 hover:bg-blue-50 p-3 rounded-xl transition"><i class="fas fa-edit"></i></a>
+                            <a th:href="@{/auteurs/supprimer/{id}(id=${a.identifiant})}" class="text-red-500 hover:bg-red-50 p-3 rounded-xl transition" onclick="return confirm('Supprimer cet auteur ?')"><i class="fas fa-trash"></i></a>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
+        
+        <div class="mt-8 flex items-center justify-between px-4">
+    <p class="text-sm text-slate-500 font-medium">
+        Affichage de <span class="text-slate-900 font-bold" th:text="${auteurs.size()}">0</span> 
+        sur <span class="text-slate-900 font-bold" th:text="${totalItems}">0</span> auteurs
+    </p>
+    
+    <nav class="flex space-x-2">
+        <a th:if="${currentPage > 1}" 
+           th:href="@{/auteurs(page=${currentPage - 1})}" 
+           class="p-2 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-white hover:shadow-md transition">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+
+        <div th:each="i : ${#numbers.sequence(1, totalPages)}" th:if="${totalPages > 0}">
+            <a th:href="@{/auteurs(page=${i})}" 
+               th:text="${i}"
+               th:classappend="${currentPage == i} ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30' : 'bg-white text-slate-600 border border-slate-200'"
+               class="w-10 h-10 flex items-center justify-center rounded-xl font-bold transition">
+            </a>
+        </div>
+
+        <a th:if="${currentPage < totalPages}" 
+           th:href="@{/auteurs(page=${currentPage + 1})}" 
+           class="p-2 w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-white hover:shadow-md transition">
+            <i class="fas fa-chevron-right"></i>
+        </a>
+    </nav>
+</div>
+        
     </main>
 </body>
 </html>

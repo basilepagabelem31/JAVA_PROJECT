@@ -8,15 +8,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/emprunts") // Toutes les URLs ici commencent par /emprunts
+@RequestMapping("/emprunts")
 public class EmpruntController {
 
     @Autowired
     private EmpruntRepository empruntRepository;
 
-    @PostMapping("/enregistrer") // URL finale : /emprunts/enregistrer
+    @PostMapping("/enregistrer")
     public String enregistrerEmprunt(Emprunt emprunt) {
         empruntRepository.save(emprunt);
-        return "redirect:/emprunts/liste"; // Redirige vers une page de liste après succès
+        return "redirect:/emprunts/liste";
     }
 }

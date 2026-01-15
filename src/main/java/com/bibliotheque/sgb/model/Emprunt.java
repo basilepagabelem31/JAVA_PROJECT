@@ -8,6 +8,7 @@ import java.util.Date;
 @Table(name = "emprunts")
 public class Emprunt {
 
+	
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEmprunt;
@@ -18,7 +19,11 @@ public class Emprunt {
 
     @Temporal(TemporalType.DATE)
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date dateRetour;
+    private Date dateRetour; // Date de retour prévue
+
+    @Temporal(TemporalType.DATE)
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date dateRetourEffective; // Date réelle du retour (NULL si pas encore rendu)
 
     @ManyToOne
     @JoinColumn(name = "num_adherent")
@@ -28,15 +33,7 @@ public class Emprunt {
     @JoinColumn(name = "isbn_livre")
     private Livre livre;
 
-    // Constructeurs
     public Emprunt() {}
-
-    public Emprunt(Date dateEmprunt, Date dateRetour, Adherent adherent, Livre livre) {
-        this.dateEmprunt = dateEmprunt;
-        this.dateRetour = dateRetour;
-        this.adherent = adherent;
-        this.livre = livre;
-    }
 
     // Getters et Setters
     public Long getIdEmprunt() { return idEmprunt; }
@@ -47,6 +44,9 @@ public class Emprunt {
 
     public Date getDateRetour() { return dateRetour; }
     public void setDateRetour(Date dateRetour) { this.dateRetour = dateRetour; }
+
+    public Date getDateRetourEffective() { return dateRetourEffective; }
+    public void setDateRetourEffective(Date dateRetourEffective) { this.dateRetourEffective = dateRetourEffective; }
 
     public Adherent getAdherent() { return adherent; }
     public void setAdherent(Adherent adherent) { this.adherent = adherent; }

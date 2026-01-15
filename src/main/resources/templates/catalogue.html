@@ -33,10 +33,20 @@
                     <p class="text-sm font-bold text-slate-700 mt-2" th:text="${l.nomAuteur}">Auteur</p>
                     <p class="text-xs text-green-600 font-bold mt-4" th:text="${l.nombreExemplaires} + ' en stock'"></p>
                 </div>
-                <div class="p-6 bg-slate-50 border-t flex justify-between items-center">
-                    <a th:href="@{/livres/modifier/{id}(id=${l.isbn})}" class="text-slate-400 hover:text-blue-600"><i class="fas fa-edit"></i></a>
-                    <a th:href="@{/emprunter/{id}(id=${l.isbn})}" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-[10px] font-black hover:bg-blue-600 transition">EMPRUNTER</a>
-                </div>
+            <div class="p-6 bg-slate-50 border-t flex justify-between items-center">
+    <a th:href="@{/livres/modifier(isbn=${l.isbn})}" 
+       class="text-blue-600 hover:text-blue-800 transition-colors p-2"
+       title="Modifier ce livre">
+       <i class="fas fa-edit fa-lg"></i>
+    </a>
+
+    <a th:href="@{/livres/supprimer/{isbn}(isbn=${l.isbn})}" 
+       class="text-red-500 hover:text-red-700 transition-colors p-2"
+       title="Supprimer ce livre"
+       onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce livre ? Cette action est irréversible.')">
+       <i class="fas fa-trash-alt fa-lg"></i>
+    </a>
+</div>
             </div>
         </div>
     </main>

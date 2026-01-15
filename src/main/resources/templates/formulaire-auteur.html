@@ -2,35 +2,34 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>SGB | Nouvel Auteur</title>
+    <title>SGB | Formulaire Auteur</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; }
-    </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-6">
-    <div class="bg-white rounded-[40px] w-full max-w-md p-10 shadow-2xl">
-        <h2 class="text-2xl font-black text-slate-900 mb-6 text-center">Enregistrer un Auteur</h2>
+<body class="bg-slate-50 flex items-center justify-center min-h-screen p-6">
+    <div class="w-full max-w-lg bg-white p-10 rounded-[40px] shadow-2xl border border-slate-100">
+        <h2 class="text-3xl font-black text-slate-900 mb-8 text-center">Fiche <span class="text-blue-600">Auteur</span></h2>
         
-        <form th:action="@{/auteurs/enregistrer}" th:object="${auteur}" method="post" class="space-y-5">
-            <div>
-                <label class="block text-xs font-black text-slate-400 uppercase ml-4 mb-2">Identifiant (ID)</label>
-                <input type="text" th:field="*{identifiant}" required placeholder="Ex: AUT-001" class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
+        <form th:action="@{/auteurs/enregistrer}" th:object="${auteur}" method="post" class="space-y-6">
+<div class="space-y-2">
+    <label class="text-xs font-black text-slate-400 uppercase tracking-widest ml-4">Identifiant (Code)</label>
+    <input type="text" th:field="*{identifiant}" 
+           th:readonly="${auteur.identifiant != null and auteur.identifiant != ''}"
+           th:classappend="${auteur.identifiant != null and auteur.identifiant != ''} ? 'bg-slate-200 cursor-not-allowed' : 'bg-slate-50'"
+           class="w-full border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" 
+           placeholder="Ex: AUT-001" required>
+</div>
+            <div class="space-y-2">
+                <label class="text-xs font-black text-slate-400 uppercase tracking-widest ml-4">Nom Complet</label>
+                <input type="text" th:field="*{nom}" class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" required>
+            </div>
+            <div class="space-y-2">
+                <label class="text-xs font-black text-slate-400 uppercase tracking-widest ml-4">Nationalité</label>
+                <input type="text" th:field="*{nationalite}" class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" required>
             </div>
 
-            <div>
-                <label class="block text-xs font-black text-slate-400 uppercase ml-4 mb-2">Nom complet</label>
-                <input type="text" th:field="*{nom}" required placeholder="Nom de l'auteur" class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-
-            <div>
-                <label class="block text-xs font-black text-slate-400 uppercase ml-4 mb-2">Nationalité</label>
-                <input type="text" th:field="*{nationalite}" required placeholder="Ex: Française" class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-
-            <div class="pt-4 flex flex-col space-y-3">
-                <button type="submit" class="bg-blue-600 text-white font-black py-4 rounded-2xl hover:bg-blue-700 transition shadow-lg">Enregistrer</button>
-                <a href="/auteurs" class="text-center text-slate-400 font-bold hover:text-slate-600 transition">Annuler</a>
+            <div class="pt-6 grid grid-cols-2 gap-4">
+                <button type="submit" class="bg-blue-600 text-white font-black py-4 rounded-2xl shadow-lg hover:bg-blue-700 transition">Enregistrer</button>
+                <a th:href="@{/auteurs}" class="bg-slate-100 text-slate-500 font-bold py-4 rounded-2xl text-center">Annuler</a>
             </div>
         </form>
     </div>

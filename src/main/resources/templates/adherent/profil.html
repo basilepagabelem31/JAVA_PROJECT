@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Bibliothèque</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Mon Profil</h1>
+    <nav>
+        <a th:href="@{/adherent/home}">Accueil</a>
+        <a th:href="@{/adherent/catalogue}">Catalogue</a>
+        <a th:href="@{/adherent/emprunts}">Mes Emprunts</a>
+        <a th:href="@{/adherent/reservations}">Mes Réservations</a>
+        <a th:href="@{/logout}">Déconnexion</a>
+    </nav>
+</header>
+
+<div class="container">
+    <form th:action="@{/adherent/profil/update}" method="post">
+        <label>Nom:</label>
+        <input type="text" name="nom" th:value="${adherent.nom}">
+        <label>Prénom:</label>
+        <input type="text" name="prenom" th:value="${adherent.prenom}">
+        <label>Email:</label>
+        <input type="email" name="email" th:value="${adherent.email}" readonly>
+        <label>Mot de passe:</label>
+        <input type="password" name="password">
+        <button type="submit">Mettre à jour</button>
+    </form>
+</div>
+
+</body>
+</html>

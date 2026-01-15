@@ -1,15 +1,19 @@
 package com.bibliotheque.sgb.service;
 
+import com.bibliotheque.sgb.model.Adherent;
 import com.bibliotheque.sgb.model.Bibliothecaire;
+import com.bibliotheque.sgb.repository.AdherentRepository;
 import com.bibliotheque.sgb.repository.BibliothecaireRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.util.Collections;
 
 @Service
 public class BibliothecaireDetailsService implements UserDetailsService {
@@ -17,14 +21,42 @@ public class BibliothecaireDetailsService implements UserDetailsService {
     @Autowired
     private BibliothecaireRepository bibliothecaireRepository;
 
-    @Override
-    public UserDetails loadUserByUsername(String matricule) throws UsernameNotFoundException {
-        // 1. On cherche le bibliothécaire par son matricule (qui sert de login)
-        Bibliothecaire biblio = bibliothecaireRepository.findById(matricule)
-                .orElseThrow(() -> new UsernameNotFoundException("Matricule non trouvé : " + matricule));
+    @Autowired
+    private AdherentRepository adherentRepository;
 
-        // 2. On retourne l'utilisateur avec le matricule et le mot de passe corrigés
-        // Attention aux majuscules : getMotDePasse (avec D et P majuscules)
-        return new User(biblio.getMatricule(), biblio.getMotDePasse(), new ArrayList<>());
+    @Override
+    public UserDetails loadUserByUsername(String identifier)
+            throws UsernameNotFoundException {
+
+        // 🔹 1. Bibliothécaire → login par matricule
+        var biblioOpt = bibliothecaireRepository.findById(identifier);
+        if (biblioOpt.isPresent()) {
+            Bibliothecaire b = biblioOpt.get();
+            return new User(
+                    b.getMatricule(),
+                    b.getMotDePasse(), // 🔐 hashé en base
+                    Collections.singletonList(
+                            new SimpleGrantedAuthority("ROLE_BIBLIOTHECAIRE")
+                    )
+            );
+        }
+
+        // 🔹 2. Adhérent → login par email
+        var adherentOpt = adherentRepository.findByEmail(identifier);
+        if (adherentOpt.isPresent()) {
+            Adherent a = adherentOpt.get();
+            return new User(
+                    a.getEmail(),
+                    a.getPassword(), // 🔐 hashé en base
+                    Collections.singletonList(
+                            new SimpleGrantedAuthority("ROLE_ADHERENT")
+                    )
+            );
+        }
+
+        // 🔹 3. Aucun utilisateur trouvé
+        throw new UsernameNotFoundException(
+                "Identifiant (matricule ou email) non trouvé : " + identifier
+        );
     }
 }

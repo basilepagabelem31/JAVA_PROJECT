@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue - Bibliothèque</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; }
+        header { background: #2c3e50; color: white; padding: 1rem; }
+        .container { padding: 20px; }
+        .search-bar { margin-bottom: 20px; }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .book-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: relative; }
+        .book-card h3 { margin-top: 0; color: #2c3e50; }
+        .badge { font-size: 0.8rem; padding: 3px 8px; border-radius: 10px; }
+        .available { background: #d4edda; color: #155724; }
+        .unavailable { background: #f8d7da; color: #721c24; }
+        .btn { display: inline-block; padding: 8px 12px; border-radius: 4px; text-decoration: none; margin-top: 10px; font-size: 0.9rem; }
+        .btn-emprunt { background: #3498db; color: white; }
+        .btn-reserve { background: #e67e22; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="max-width: 1200px; margin: auto; display: flex; justify-content: space-between;">
+            <span>Catalogue Livres</span>
+            <a th:href="@{/adherent/home}" style="color: white;">Retour Accueil</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-bar">
+            <form th:action="@{/adherent/catalogue}" method="get">
+                <input type="text" name="search" placeholder="Rechercher par titre..." style="padding: 10px; width: 300px;">
+                <button type="submit" style="padding: 10px;">Rechercher</button>
+            </form>
+        </div>
+
+        <div th:if="${param.error}" style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <p th:text="${param.error}"></p>
+        </div>
+
+        <div class="book-grid">
+            <tr th:each="livre : ${livres}">
+                <div class="book-card">
+                    <h3 th:text="${livre.titre}">Titre du livre</h3>
+                    <p>Auteur: <b th:text="${livre.nomAuteur}">Nom</b></p>
+                    <p>ISBN: <span th:text="${livre.isbn}">ISBN</span></p>
+                    <p>Stock: 
+                        <span th:class="${livre.nombreExemplaires > 0 ? 'badge available' : 'badge unavailable'}"
+                              th:text="${livre.nombreExemplaires + ' disponible(s)'}"></span>
+                    </p>
+                    
+                    <div th:if="${livre.nombreExemplaires > 0}">
+                        <a th:href="@{/adherent/emprunter/{isbn}(isbn=${livre.isbn})}" class="btn btn-emprunt">Emprunter</a>
+                    </div>
+                    <div th:if="${livre.nombreExemplaires <= 0}">
+                        <a th:href="@{/adherent/reserver/{isbn}(isbn=${livre.isbn})}" class="btn btn-reserve">Réserver</a>
+                    </div>
+                </div>
+            </tr>
+        </div>
+    </div>
+</body>
+</html>

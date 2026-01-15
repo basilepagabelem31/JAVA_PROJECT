@@ -22,15 +22,19 @@
             <div class="text-3xl font-black text-white mb-2">Bienvenue<span class="text-blue-500">.</span></div>
             <p class="text-slate-400 mb-10">Accédez à votre espace SGB</p>
 
+            <div th:if="${param.error}" class="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-sm text-left">
+                <i class="fas fa-exclamation-circle mr-2"></i> Identifiant ou mot de passe incorrect.
+            </div>
+
             <form th:action="@{/login}" method="post" class="space-y-6">
                 <div class="text-left">
-                    <label class="text-sm font-semibold text-slate-300 ml-2 mb-2 block">Identifiant ou Matricule</label>
-                    <input type="text" name="username" class="input-premium w-full px-6 py-4 rounded-2xl text-white" placeholder="Entrez votre ID...">
+                    <label class="text-sm font-semibold text-slate-300 ml-2 mb-2 block">Identifiant ou Email</label>
+                    <input type="text" name="username" class="input-premium w-full px-6 py-4 rounded-2xl text-white" placeholder="Matricule ou Email..." required>
                 </div>
 
                 <div class="text-left">
                     <label class="text-sm font-semibold text-slate-300 ml-2 mb-2 block">Mot de passe</label>
-                    <input type="password" name="password" class="input-premium w-full px-6 py-4 rounded-2xl text-white" placeholder="••••••••">
+                    <input type="password" name="password" class="input-premium w-full px-6 py-4 rounded-2xl text-white" placeholder="••••••••" required>
                 </div>
 
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-2xl shadow-lg shadow-blue-500/30 transition-all duration-300 hover:scale-[1.02]">
@@ -39,7 +43,7 @@
             </form>
 
             <div class="mt-8 pt-8 border-t border-white/10">
-                <p class="text-slate-500 text-sm">Vous n'avez pas de compte ? <a href="#" class="text-blue-400 font-bold hover:underline">S'inscrire</a></p>
+                <p class="text-slate-500 text-sm">Problème de connexion ? <a href="#" class="text-blue-400 font-bold hover:underline">Contactez l'admin</a></p>
             </div>
         </div>
     </div>

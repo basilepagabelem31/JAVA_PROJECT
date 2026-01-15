@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription Bibliothécaire</title>
+</head>
+<body>
+
+<h2>Ajouter un bibliothécaire</h2>
+
+<form th:action="@{/bibliothecaire/save}" th:object="${bibliothecaire}" method="post">
+
+    <label>Matricule :</label><br>
+    <input type="text" th:field="*{matricule}" required><br><br>
+
+    <label>Nom :</label><br>
+    <input type="text" th:field="*{nom}" required><br><br>
+
+    <label>Prénom :</label><br>
+    <input type="text" th:field="*{prenom}" required><br><br>
+
+    <label>Mot de passe :</label><br>
+    <input type="password" th:field="*{motDePasse}" required><br><br>
+
+    <button type="submit">Enregistrer</button>
+
+</form>
+
+</body>
+</html>

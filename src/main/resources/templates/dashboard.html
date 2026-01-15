@@ -32,6 +32,9 @@
             <a href="/catalogue" class="flex items-center space-x-4 p-4 text-slate-500 hover:bg-slate-100 rounded-2xl transition-all">
                 <i class="fas fa-book w-5"></i> <span class="font-medium">Catalogue</span>
             </a>
+            <a href="/auteurs" class="flex items-center space-x-4 p-4 text-slate-500 hover:bg-slate-100 rounded-2xl transition-all">
+    <i class="fas fa-feather-alt w-5"></i> <span class="font-medium">Auteurs</span>
+</a>
             <a href="/adherents" class="flex items-center space-x-4 p-4 text-slate-500 hover:bg-slate-100 rounded-2xl transition-all">
                 <i class="fas fa-users w-5"></i> <span class="font-medium">Adhérents</span>
             </a>
@@ -71,15 +74,24 @@
                 <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
                     <i class="fas fa-layer-group text-2xl"></i>
                 </div>
-                <p class="text-slate-500 font-bold text-sm uppercase mb-1">Total Livres</p>
+                <p class="text-slate-500 font-bold text-sm uppercase mb-1"> <a href="/catalogue"> Total Livres </a></p>
                 <h3 class="text-4xl font-black text-slate-900" th:text="${totalLivres}">0</h3>
             </div>
+            
+            
+            <div class="stat-card bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
+    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mb-6">
+        <i class="fas fa-pen-nib text-2xl"></i>
+    </div>
+    <p class="text-slate-500 font-bold text-sm uppercase mb-1"><a href="/auteurs">Total Auteurs</a></p>
+    <h3 class="text-4xl font-black text-slate-900" th:text="${totalAuteurs}">0</h3>
+</div>
 
             <div class="stat-card bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
                 <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-6">
                     <i class="fas fa-user-graduate text-2xl"></i>
                 </div>
-                <p class="text-slate-500 font-bold text-sm uppercase mb-1">Adhérents</p>
+                <p class="text-slate-500 font-bold text-sm uppercase mb-1"> <a href="/adherents"> Adhérents </a> </p>
                 <h3 class="text-4xl font-black text-slate-900" th:text="${totalAdherents}">0</h3>
             </div>
 
@@ -87,7 +99,7 @@
                 <div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mb-6">
                     <i class="fas fa-book-reader text-2xl"></i>
                 </div>
-                <p class="text-slate-500 font-bold text-sm uppercase mb-1">Emprunts Totaux</p>
+                <p class="text-slate-500 font-bold text-sm uppercase mb-1"> <a href="/emprunts">  Emprunts Totaux  </a></p>
                 <h3 class="text-4xl font-black text-slate-900" th:text="${totalEmprunts}">0</h3>
             </div>
         </div>
@@ -102,7 +114,7 @@
                 <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 rounded-full blur-3xl"></div>
                 <h3 class="text-xl font-black text-white mb-8">Actions Rapides</h3>
                 <div class="grid grid-cols-2 gap-4">
-                    <a href="/catalogue" class="p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 transition text-white text-center">
+                    <a href="livres/nouveau" class="p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 transition text-white text-center">
                         <i class="fas fa-plus-circle text-2xl mb-3 text-blue-400"></i>
                         <p class="font-bold">Nouveau Livre</p>
                     </a>

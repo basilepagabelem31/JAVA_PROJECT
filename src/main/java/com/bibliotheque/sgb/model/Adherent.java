@@ -2,8 +2,8 @@ package com.bibliotheque.sgb.model;
 
 import jakarta.persistence.*;
 import org.springframework.format.annotation.DateTimeFormat;
-import java.util.Date;
 import java.util.List;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 @Entity
@@ -12,19 +12,25 @@ public class Adherent {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long numAdherent; // +NumAdherent: int pk
+    private Integer numAdherent;
 
-    private String nom; // +nom: String
-    private String prenom; // +prenom: String
-    private String adresse; // +adresse: String
+    private String nom;
+    private String prenom;
+    private String adresse;
 
-    @Temporal(TemporalType.DATE)
-    @DateTimeFormat(pattern = "yyyy-MM-dd") // Indispensable pour éviter l'erreur 400
-    private Date dateInscription; // +DateInscription: Date
+    @Column(unique = true, nullable = false)
+    private String email; 
 
-    // Relation conforme au diagramme : matricule est une FK
-    @ManyToOne(cascade = CascadeType.PERSIST) 
-    @JoinColumn(name = "matricule_bibliothecaire")
+    @Column(nullable = false)
+    private String password;
+
+    // Correction : Suppression de @Temporal (incompatible avec LocalDate)
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private LocalDate dateInscription;
+
+    // Correction : Précision du mapping pour la clé étrangère
+    @ManyToOne
+    @JoinColumn(name = "matricule_bibliothecaire", referencedColumnName = "matricule")
     private Bibliothecaire bibliothecaire;
 
     @OneToMany(mappedBy = "adherent", cascade = CascadeType.ALL)
@@ -33,21 +39,21 @@ public class Adherent {
     @OneToMany(mappedBy = "adherent", cascade = CascadeType.ALL)
     private List<Reservation> reservations = new ArrayList<>();
 
-    // Constructeur par défaut
     public Adherent() {}
 
-    // Constructeur complet
-    public Adherent(String nom, String prenom, String adresse, Date dateInscription, Bibliothecaire bibliothecaire) {
+    public Adherent(String nom, String prenom, String adresse, String email, String password, LocalDate dateInscription, Bibliothecaire bibliothecaire) {
         this.nom = nom;
         this.prenom = prenom;
         this.adresse = adresse;
+        this.email = email;
+        this.password = password;
         this.dateInscription = dateInscription;
         this.bibliothecaire = bibliothecaire;
     }
 
-    // Getters et Setters
-    public Long getNumAdherent() { return numAdherent; }
-    public void setNumAdherent(Long numAdherent) { this.numAdherent = numAdherent; }
+    // --- Getters et Setters ---
+    public Integer getNumAdherent() { return numAdherent; }
+    public void setNumAdherent(Integer numAdherent) { this.numAdherent = numAdherent; }
 
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
@@ -58,8 +64,14 @@ public class Adherent {
     public String getAdresse() { return adresse; }
     public void setAdresse(String adresse) { this.adresse = adresse; }
 
-    public Date getDateInscription() { return dateInscription; }
-    public void setDateInscription(Date dateInscription) { this.dateInscription = dateInscription; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public LocalDate getDateInscription() { return dateInscription; }
+    public void setDateInscription(LocalDate dateInscription) { this.dateInscription = dateInscription; }
 
     public Bibliothecaire getBibliothecaire() { return bibliothecaire; }
     public void setBibliothecaire(Bibliothecaire bibliothecaire) { this.bibliothecaire = bibliothecaire; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Emprunts - Bibliothèque</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 0; }
+        header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        nav a { color: #ecf0f1; margin-left: 1.5rem; text-decoration: none; transition: 0.3s; }
+        nav a:hover { color: #3498db; }
+        .container { padding: 2rem; max-width: 1200px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #3498db; color: white; text-transform: uppercase; font-size: 0.85rem; }
+        tr:hover { background: #fcfcfc; }
+        .badge { padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .badge-waiting { background: #ffeaa7; color: #d63031; }
+        .badge-success { background: #55efc4; color: #00b894; }
+        .btn-retour { background: #e74c3c; color: white; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; font-size: 0.9rem; }
+        .btn-retour:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ma Bibliothèque</h1>
+    <nav>
+        <a th:href="@{/adherent/home}">Accueil</a>
+        <a th:href="@{/adherent/catalogue}">Catalogue</a>
+        <a th:href="@{/adherent/emprunts}"><b>Mes Emprunts</b></a>
+        <a th:href="@{/adherent/reservations}">Mes Réservations</a>
+        <a th:href="@{/logout}">Déconnexion</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Historique de mes emprunts</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Livre</th>
+                <th>Auteur</th>
+                <th>Date d'emprunt</th>
+                <th>Retour Prévu</th>
+                <th>État / Date Effective</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emprunt : ${emprunts}">
+                <td th:text="${emprunt.livre?.titre}">Titre</td>
+                
+                <td th:text="${emprunt.livre?.nomAuteur != null ? emprunt.livre.nomAuteur : 'Non spécifié'}">Auteur</td>
+                
+                <td th:text="${emprunt.dateEmprunt != null ? #dates.format(emprunt.dateEmprunt, 'dd/MM/yyyy') : '--'}">01/01/2026</td>
+                
+                <td th:text="${emprunt.dateRetour != null ? #dates.format(emprunt.dateRetour, 'dd/MM/yyyy') : '--'}">15/01/2026</td>
+
+<td>
+    <span th:if="${emprunt.dateRetourEffective == null}" class="badge badge-waiting">
+        En possession
+    </span>
+
+    <span th:if="${emprunt.dateRetourEffective != null}">
+        <span class="badge badge-success">Rendu</span>
+        <span th:text="${#dates.format(emprunt.dateRetourEffective, 'dd/MM/yyyy')}"></span>
+    </span>
+</td>
+
+<td>
+    <a th:if="${emprunt.dateRetourEffective == null}"
+       th:href="@{/adherent/retour/{id}(id=${emprunt.idEmprunt})}"
+       class="btn-retour"
+       onclick="return confirm('Confirmer le retour de ce livre ?')">
+       Retourner
+    </a>
+    
+    <span th:if="${emprunt.dateRetourEffective != null}">-</span>
+</td>
+
+            </tr>
+        </tbody>
+    </table>
+    
+    <div th:if="${#lists.isEmpty(emprunts)}" style="text-align: center; margin-top: 2rem; color: #7f8c8d;">
+        <p>Vous n'avez aucun emprunt enregistré.</p>
+    </div>
+</div>
+
+</body>
+</html>

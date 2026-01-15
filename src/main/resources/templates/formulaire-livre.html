@@ -31,11 +31,20 @@
                        class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
             </div>
 
-            <div class="space-y-2">
-                <label class="block text-sm font-bold text-slate-400 ml-4">Nom de l'Auteur</label>
-                <input type="text" th:field="*{nomAuteur}" placeholder="Écrivez le nom de l'auteur ici..." required 
-                       class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
+<div class="space-y-2">
+    <label class="block text-sm font-bold text-slate-400 ml-4">Sélectionner l'Auteur</label>
+    <div class="relative">
+        <select th:field="*{nomAuteur}" required 
+                class="w-full bg-slate-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none appearance-none font-semibold text-slate-700">
+            <option value="" disabled selected>Choisir un auteur...</option>
+            <option th:each="auth : ${auteurs}" 
+                    th:value="${auth.identifiant}" 
+                    th:text="${auth.identifiant + ' - ' + auth.nom}">
+            </option>
+        </select>
+        <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 pointer-events-none"></i>
+    </div>
+</div>
 
             <div class="grid grid-cols-2 gap-4">
                 <div class="space-y-2">

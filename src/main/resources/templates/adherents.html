@@ -6,75 +6,147 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+        .table-card { border-radius: 24px; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.04); }
     </style>
 </head>
-<body class="bg-slate-50 min-h-screen">
+<body class="bg-[#F8FAFC] min-h-screen text-slate-900">
 
-    <nav class="sticky top-0 z-50 px-10 py-4 bg-white/80 backdrop-blur-md border-b border-slate-100 flex justify-between items-center">
-        <div class="flex items-center space-x-3">
-            <a href="/dashboard" class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white hover:bg-blue-600 transition shadow-lg">
-                <i class="fas fa-home"></i>
+    <nav class="sticky top-0 z-50 px-8 py-4 glass-nav border-b border-slate-100 flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <a th:href="@{/dashboard}" class="group w-11 h-11 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-slate-600 hover:bg-slate-900 hover:text-white transition-all duration-300 shadow-sm">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
             </a>
-            <span class="text-xl font-black text-slate-800">Gestion des <span class="text-blue-600">Adhérents</span></span>
+            <div>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Administration</span>
+                <h1 class="text-xl font-extrabold text-slate-900">Espace <span class="text-blue-600">Adhérents</span></h1>
+            </div>
         </div>
-        <a href="/adherents/nouveau" class="bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20">
-            <i class="fas fa-user-plus mr-2"></i> Inscrire un membre
+        <a th:href="@{/adherents/nouveau}" class="bg-blue-600 text-white px-6 py-3.5 rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-[0_10px_20px_-5px_rgba(37,99,235,0.3)] flex items-center">
+            <i class="fas fa-plus-circle mr-2 text-lg"></i> Inscrire un membre
         </a>
     </nav>
 
-    <main class="p-10 max-w-[1600px] mx-auto">
-        <div class="flex justify-between items-end mb-10">
-            <div>
-                <h2 class="text-3xl font-black text-slate-900 mb-2">Liste des membres</h2>
-                <p class="text-slate-500 font-medium">Registre complet des adhérents et leur bibliothécaire référent.</p>
+    <main class="p-8 max-w-[1500px] mx-auto">
+        <div class="flex flex-col lg:flex-row justify-between items-center mb-10 gap-6">
+            <div class="w-full lg:w-auto text-center lg:text-left">
+                <h2 class="text-3xl font-extrabold tracking-tight">Annuaire des membres</h2>
+                <p class="text-slate-500 mt-1 font-medium">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 mr-2" th:text="${totalItems} + ' membres'">0</span>
+                    Gérez les accès et les informations de contact.
+                </p>
             </div>
-            <div th:if="${param.success}" class="bg-green-100 text-green-700 px-6 py-3 rounded-2xl font-bold border border-green-200">
-                <i class="fas fa-check-circle mr-2"></i> Opération réussie !
-            </div>
+
+            <form th:action="@{/adherents}" method="get" class="flex w-full max-w-xl group">
+                <div class="relative w-full">
+                    <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                    <input type="text" name="keyword" th:value="${keyword}" 
+                           class="w-full pl-14 pr-4 py-4 bg-white border border-slate-200 rounded-3xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none font-semibold transition-all shadow-sm" 
+                           placeholder="Rechercher par nom, prénom ou email...">
+                </div>
+            </form>
         </div>
 
-        <div class="bg-white rounded-[35px] shadow-sm border border-slate-100 overflow-hidden">
-            <table class="w-full text-left">
-                <thead class="bg-slate-50 border-b border-slate-100">
-                    <tr>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">ID (PK)</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Nom & Prénom</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Adresse</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Date Inscription</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Matricule (FK)</th> <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase text-center">Actions</th>
+        <div class="table-card bg-white border border-slate-100 overflow-hidden">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/50">
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Num Adhérent</th>
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Adhérent</th>
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Contact & Adresse</th>
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Date Adhésion</th>
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Référent Biblio</th>
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.2em] text-center">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-50">
-                    <tr th:each="a : ${adherents}" class="hover:bg-slate-50 transition">
-                        <td class="px-8 py-6 font-bold text-blue-600" th:text="'#' + ${a.numAdherent}"></td>
-                        <td class="px-8 py-6 text-slate-800 font-black" th:text="${a.nom} + ' ' + ${a.prenom}"></td>
-                        <td class="px-8 py-6 text-slate-500 text-sm" th:text="${a.adresse}"></td>
-                        <td class="px-8 py-6 text-slate-500 text-sm" th:text="${a.dateInscription != null ? #dates.format(a.dateInscription, 'dd/MM/yyyy') : '---'}"></td>
-                        
+                <tbody class="divide-y divide-slate-100">
+                    <tr th:each="a : ${adherents}" class="group hover:bg-blue-50/30 transition-colors">
                         <td class="px-8 py-6">
-                            <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-xs font-black border border-blue-100" 
-                                  th:text="${a.bibliothecaire != null ? a.bibliothecaire.matricule : 'AUCUN'}">
-                            </span>
+                            <span class="text-sm font-black py-1.5 px-3 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors" th:text="${a.numAdherent}"></span>
                         </td>
-
                         <td class="px-8 py-6">
-                            <div class="flex justify-center space-x-2">
-                                <a th:href="@{/adherents/modifier/{id}(id=${a.numAdherent})}" class="p-3 bg-white border border-slate-100 text-slate-400 rounded-xl hover:bg-blue-600 hover:text-white transition">
-                                    <i class="fas fa-edit"></i>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold text-sm shadow-md"
+                                     th:text="${#strings.substring(a.prenom,0,1) + #strings.substring(a.nom,0,1)}">
+                                </div>
+                                <div>
+                                    <div class="text-sm font-extrabold text-slate-900" th:text="${a.nom} + ' ' + ${a.prenom}"></div>
+                                    <div class="text-[12px] text-blue-600 font-bold flex items-center mt-0.5">
+                                        <i class="far fa-envelope mr-1.5 opacity-70"></i>
+                                        <span th:text="${a.email}"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-8 py-6">
+                            <div class="flex items-start max-w-[200px]">
+                                <i class="fas fa-map-marker-alt text-slate-300 mt-1 mr-2 text-xs"></i>
+                                <span class="text-xs font-semibold text-slate-500 leading-relaxed" th:text="${a.adresse}"></span>
+                            </div>
+                        </td>
+                        <td class="px-8 py-6 text-center lg:text-left">
+                            <div class="text-xs font-bold text-slate-700" th:text="${a.dateInscription != null ? #temporals.format(a.dateInscription, 'dd MMM yyyy') : '---'}"></div>
+                        </td>
+                        <td class="px-8 py-6">
+                             <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 rounded-full" th:classappend="${a.bibliothecaire != null ? 'bg-green-500' : 'bg-slate-300'}"></div>
+                                <span class="text-[11px] font-black tracking-wider text-slate-600 uppercase" 
+                                      th:text="${a.bibliothecaire != null ? a.bibliothecaire.matricule : 'Non assigné'}">
+                                </span>
+                             </div>
+                        </td>
+                        <td class="px-8 py-6">
+                            <div class="flex justify-center items-center space-x-3">
+                                <a th:href="@{/adherents/modifier/{id}(id=${a.numAdherent})}"
+                                   class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                    <i class="fas fa-edit text-xs"></i>
                                 </a>
-                                <a th:href="@{/adherents/supprimer/{id}(id=${a.numAdherent})}" 
-                                   onclick="return confirm('Supprimer cet adhérent ?')"
-                                   class="p-3 bg-white border border-slate-100 text-slate-400 rounded-xl hover:bg-red-500 hover:text-white transition">
-                                    <i class="fas fa-trash"></i>
+                                <a th:href="@{/adherents/supprimer/{id}(id=${a.numAdherent})}"
+                                   onclick="return confirm('Supprimer définitivement cet adhérent ?')"
+                                   class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 text-red-500 rounded-xl hover:bg-red-500 hover:text-white hover:border-red-500 transition-all shadow-sm">
+                                    <i class="fas fa-trash-alt text-xs"></i>
                                 </a>
                             </div>
                         </td>
                     </tr>
                 </tbody>
             </table>
+
+            <div th:if="${#lists.isEmpty(adherents)}" class="py-24 text-center">
+                <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-users-slash text-3xl text-slate-200"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Aucun résultat</h3>
+                <p class="text-slate-500 max-w-xs mx-auto mt-2">Nous n'avons trouvé aucun membre correspondant à votre recherche.</p>
+            </div>
+        </div>
+
+        <div th:if="${totalPages > 1}" class="mt-12 flex justify-center items-center gap-3">
+            <a th:if="${currentPage > 1}" 
+               th:href="@{/adherents(page=${currentPage - 1}, keyword=${keyword})}"
+               class="px-5 py-2.5 bg-white border border-slate-200 rounded-2xl text-slate-600 font-bold hover:bg-slate-900 hover:text-white transition-all shadow-sm flex items-center">
+                <i class="fas fa-chevron-left mr-2 text-xs"></i> Précédent
+            </a>
+
+            <div class="flex items-center p-1.5 bg-white border border-slate-200 rounded-[22px] shadow-sm">
+                <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+                    <a th:href="@{/adherents(page=${i}, keyword=${keyword})}"
+                       th:text="${i}"
+                       th:classappend="${currentPage == i} ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'"
+                       class="w-10 h-10 flex items-center justify-center rounded-[18px] text-sm font-extrabold transition-all">
+                    </a>
+                </span>
+            </div>
+
+            <a th:if="${currentPage < totalPages}" 
+               th:href="@{/adherents(page=${currentPage + 1}, keyword=${keyword})}"
+               class="px-5 py-2.5 bg-white border border-slate-200 rounded-2xl text-slate-600 font-bold hover:bg-slate-900 hover:text-white transition-all shadow-sm flex items-center">
+                Suivant <i class="fas fa-chevron-right ml-2 text-xs"></i>
+            </a>
         </div>
     </main>
+
 </body>
 </html>

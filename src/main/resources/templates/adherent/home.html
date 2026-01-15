@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Espace - Bibliothèque</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; }
+        header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .container { padding: 2rem; max-width: 1000px; margin: auto; }
+        .welcome-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat-box { background: white; padding: 20px; border-radius: 10px; text-align: center; border-bottom: 5px solid #3498db; }
+        .stat-box h3 { margin: 0; color: #7f8c8d; font-size: 0.9rem; }
+        .stat-box p { font-size: 2rem; font-weight: bold; margin: 10px 0; color: #2c3e50; }
+        nav a { color: white; text-decoration: none; margin-left: 15px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ma Bibliothèque</h1>
+        <nav>
+            <a th:href="@{/adherent/home}">Accueil</a>
+            <a th:href="@{/adherent/catalogue}">Catalogue</a>
+            <a th:href="@{/adherent/emprunts}">Mes Emprunts</a>
+            <a th:href="@{/adherent/reservations}">Mes Réservations</a>
+            <a th:href="@{/logout}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="welcome-card">
+            <h2>Bonjour, <span th:text="${adherent.prenom + ' ' + adherent.nom}">Utilisateur</span> !</h2>
+            <p>Email : <span th:text="${adherent.email}">email@test.com</span></p>
+            <p>Adresse : <span th:text="${adherent.adresse}">Adresse</span></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>Emprunts en cours</h3>
+                <p th:text="${empruntsEnCours}">0</p>
+                <a th:href="@{/adherent/emprunts}">Voir détails</a>
+            </div>
+            <div class="stat-box" style="border-color: #e67e22;">
+                <h3>Réservations actives</h3>
+                <p th:text="${reservationsActives}">0</p>
+                <a th:href="@{/adherent/reservations}">Voir détails</a>
+            </div>
+            <div class="stat-box" style="border-color: #2ecc71;">
+                <h3>Total Historique</h3>
+                <p th:text="${totalHistorique}">0</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
