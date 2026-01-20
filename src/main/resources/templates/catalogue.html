@@ -23,6 +23,31 @@
     </nav>
 
     <main class="p-10 max-w-[1600px] mx-auto">
+    
+    
+    
+    
+    <!-- MESSAGE D'ERREUR : SUPPRESSION IMPOSSIBLE -->
+<div th:if="${param.error == 'emprunt'}"
+     class="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-6 py-4 text-red-700 shadow-sm">
+    <i class="fas fa-triangle-exclamation text-xl"></i>
+    <span class="font-semibold">
+        Impossible de supprimer ce livre : il est actuellement lié à un ou plusieurs emprunts.
+    </span>
+</div>
+
+<!-- MESSAGE DE SUCCÈS : SUPPRESSION OK -->
+<div th:if="${param.deleted}"
+     class="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-6 py-4 text-green-700 shadow-sm">
+    <i class="fas fa-check-circle text-xl"></i>
+    <span class="font-semibold">
+        Livre supprimé avec succès.
+    </span>
+</div>
+    
+    
+    
+    
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             <div th:each="l : ${livres}" class="bg-white rounded-[35px] border border-slate-100 shadow-sm overflow-hidden flex flex-col h-full">
                 <div class="h-32 bg-slate-800 p-6 flex items-center justify-center">

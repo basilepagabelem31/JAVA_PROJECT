@@ -12,5 +12,9 @@ public interface EmpruntRepository extends JpaRepository<Emprunt, Long> {
     // Cette ligne permet à Spring de générer automatiquement la requête SQL
     // pour filtrer les emprunts par adhérent.
     List<Emprunt> findByAdherent(Adherent adherent);
+    boolean existsByLivreIsbn(String isbn);
+    int countByAdherentAndDateRetourEffectiveIsNull(Adherent adherent);
+
+
     
 }

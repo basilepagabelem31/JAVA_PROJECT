@@ -19,7 +19,11 @@
                     <label class="text-[10px] uppercase font-bold text-slate-400 mb-2 ml-2">Adhérent</label>
                     <select th:field="*{adherent.numAdherent}" required class="bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="" class="text-black">-- Choisir --</option>
-                        <option th:each="a : ${tousLesAdherents}" th:value="${a.numAdherent}" th:text="${a.nom + ' ' + a.prenom}" class="text-black"></option>
+<option th:each="a : ${adherents}"
+        th:value="${a.numAdherent}"
+        th:text="${a.nom + ' ' + a.prenom}"
+        class="text-black">
+</option>
                     </select>
                 </div>
                 <div class="flex flex-col">

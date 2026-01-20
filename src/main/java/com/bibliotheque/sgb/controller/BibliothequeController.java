@@ -193,9 +193,14 @@ public class BibliothequeController {
 
     @GetMapping("/livres/supprimer/{isbn}")
     public String supprimerLivre(@PathVariable String isbn) {
-        livreService.supprimer(isbn);
-        return "redirect:/catalogue?deleted";
+        try {
+            livreService.supprimer(isbn);
+            return "redirect:/catalogue?deleted";
+        } catch (RuntimeException e) {
+            return "redirect:/catalogue?error=emprunt";
+        }
     }
+
 
     // =========================
     // EMPRUNTS

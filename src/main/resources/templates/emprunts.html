@@ -10,71 +10,84 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
     </style>
 </head>
+
 <body class="bg-slate-50 min-h-screen">
 
-    <nav class="sticky top-0 z-50 px-10 py-4 bg-white/80 backdrop-blur-md border-b border-slate-100 flex justify-between items-center">
-        <div class="flex items-center space-x-3">
-            <a href="/dashboard" class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white hover:bg-blue-600 transition shadow-lg">
-                <i class="fas fa-home"></i>
-            </a>
-            <span class="text-xl font-black text-slate-800">Registre des <span class="text-blue-600">Emprunts</span></span>
-        </div>
-        <a href="/emprunts/nouveau" class="bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20">
-            <i class="fas fa-plus mr-2"></i> Nouveau Prêt
+<nav class="sticky top-0 z-50 px-10 py-4 bg-white/80 backdrop-blur-md border-b border-slate-100 flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+        <a href="/dashboard" class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white hover:bg-blue-600 transition shadow-lg">
+            <i class="fas fa-home"></i>
         </a>
-    </nav>
+        <span class="text-xl font-black text-slate-800">
+            Registre des <span class="text-blue-600">Emprunts</span>
+        </span>
+    </div>
+    <a href="/emprunts/nouveau"
+       class="bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg">
+        <i class="fas fa-plus mr-2"></i> Nouveau Prêt
+    </a>
+</nav>
 
-    <main class="p-10 max-w-[1600px] mx-auto">
-        
-        <div th:if="${param.success}" class="mb-6 p-4 bg-green-100 text-green-700 border border-green-200 rounded-2xl font-bold text-center">
-            <i class="fas fa-check-circle mr-2"></i> L'emprunt a été enregistré et le stock mis à jour.
-        </div>
+<main class="p-10 max-w-[1600px] mx-auto">
 
-        <div class="bg-white rounded-[35px] shadow-sm border border-slate-100 overflow-hidden">
-            <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50 border-b border-slate-100">
-                    <tr>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">ID Prêt</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Adhérent</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Ouvrage Emprunté</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Date Sortie</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Date Retour</th>
-                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase text-center">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-50">
-                    <tr th:each="e : ${emprunts}" class="hover:bg-slate-50/50 transition">
-                        <td class="px-8 py-6 font-bold text-slate-400" th:text="'#EP-' + ${e.idEmprunt}"></td>
-                        <td class="px-8 py-6">
-                            <div class="flex flex-col">
-                                <span class="font-black text-slate-800" th:text="${e.adherent.nom + ' ' + e.adherent.prenom}">Nom</span>
-                                <span class="text-[10px] text-blue-600 font-bold" th:text="'ID: ' + ${e.adherent.numAdherent}">ID</span>
-                            </div>
-                        </td>
-                        <td class="px-8 py-6 font-bold text-slate-700" th:text="${e.livre.titre}">Titre du livre</td>
-                        <td class="px-8 py-6 text-sm text-slate-500" th:text="${#dates.format(e.dateEmprunt, 'dd/MM/yyyy')}">01/01/2026</td>
-                        <td class="px-8 py-6">
-                            <span class="bg-orange-50 text-orange-600 px-3 py-1 rounded-lg text-xs font-black border border-orange-100" 
-                                  th:text="${#dates.format(e.dateRetour, 'dd/MM/yyyy')}">01/02/2026</span>
-                        </td>
-                        <td class="px-8 py-6">
-                            <div class="flex justify-center">
-                                <a th:href="@{/emprunts/supprimer/{id}(id=${e.idEmprunt})}" 
-                                   onclick="return confirm('Confirmer le retour définitif de ce livre ?')"
-                                   class="p-3 bg-white border border-slate-100 text-slate-400 hover:text-red-500 rounded-xl transition shadow-sm">
-                                    <i class="fas fa-undo-alt"></i>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            
-            <div th:if="${emprunts.empty}" class="p-20 text-center">
-                <i class="fas fa-history text-4xl text-slate-200 mb-4"></i>
-                <p class="text-slate-400 font-bold">Aucun emprunt enregistré pour le moment.</p>
-            </div>
-        </div>
-    </main>
+    <div th:if="${param.retourSuccess}"
+         class="mb-6 p-4 bg-green-100 text-green-700 border border-green-200 rounded-2xl font-bold text-center">
+        <i class="fas fa-check-circle mr-2"></i>
+        Livre retourné avec succès et stock mis à jour.
+    </div>
+
+    <div class="bg-white rounded-[35px] shadow-sm border border-slate-100 overflow-hidden">
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-100">
+            <tr>
+                <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">ID</th>
+                <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Adhérent</th>
+                <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Livre</th>
+                <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Date Emprunt</th>
+                <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase">Retour prévu</th>
+                <th class="px-8 py-6 text-xs font-black text-slate-400 uppercase text-center">Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="e : ${emprunts}" class="border-b hover:bg-slate-50">
+                <td class="px-8 py-6 font-bold text-slate-400"
+                    th:text="'#EP-' + ${e.idEmprunt}"></td>
+
+                <td class="px-8 py-6">
+                    <span class="font-bold" th:text="${e.adherent.nom + ' ' + e.adherent.prenom}"></span>
+                </td>
+
+                <td class="px-8 py-6 font-semibold text-slate-700"
+                    th:text="${e.livre.titre}"></td>
+
+                <td class="px-8 py-6 text-sm"
+                    th:text="${#dates.format(e.dateEmprunt,'dd/MM/yyyy')}"></td>
+
+                <td class="px-8 py-6 text-sm"
+                    th:text="${#dates.format(e.dateRetour,'dd/MM/yyyy')}"></td>
+
+                <td class="px-8 py-6 text-center">
+
+                    <!-- BOUTON RETOUR -->
+                    <a th:if="${e.dateRetourEffective == null}"
+                       th:href="@{/emprunts/retour/{id}(id=${e.idEmprunt})}"
+                       onclick="return confirm('Confirmer le retour définitif ?')"
+                       class="p-3 rounded-xl border hover:text-green-600">
+                        <i class="fas fa-undo-alt"></i>
+                    </a>
+
+                    <!-- DÉJÀ RENDU -->
+                    <span th:if="${e.dateRetourEffective != null}"
+                          class="text-green-600 font-bold text-sm">
+                        ✔ Retourné
+                    </span>
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
 </body>
 </html>

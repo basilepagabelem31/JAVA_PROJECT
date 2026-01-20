@@ -3,69 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGB | Bienvenue</title>
+    <title>Bibliothèque SUPMTI Meknès | Accueil</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-        body { font-family: 'Poppins', sans-serif; }
-        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .gradient-bg { background: radial-gradient(circle at top right, #1e293b, #0f172a); }
-        .btn-premium { background: linear-gradient(45deg, #3b82f6, #8b5cf6); transition: all 0.3s ease; }
-        .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4); }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Couleurs SUPMTI Style */
+        .bg-supmti-dark { background-color: #1a365d; } /* Bleu Nuit Académique */
+        .text-supmti-gold { color: #d4af37; } /* Or de réussite */
+        
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        
+        .btn-grad {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-grad:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
     </style>
 </head>
-<body class="gradient-bg text-white min-h-screen flex flex-col">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
 
-    <nav class="p-8 flex justify-between items-center relative z-20">
-        <div class="text-3xl font-black tracking-tighter">SGB<span class="text-blue-500">.</span></div>
-        <div class="flex items-center space-x-6">
-            <a href="/login" class="font-medium hover:text-blue-400 transition">Se Connecter</a>
-            <a href="/login" class="btn-premium px-8 py-3 rounded-2xl font-bold shadow-xl">Espace Membre</a>
+    <nav class="container mx-auto p-6 flex justify-between items-center relative z-20">
+        <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center font-black text-2xl shadow-lg shadow-blue-500/20">S</div>
+            <div>
+                <span class="block text-xl font-bold leading-none">SUPMTI</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-blue-400">Bibliothèque Meknès</span>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+           
+            <a href="/login" class="px-5 py-2 border border-blue-500/30 rounded-full hover:bg-blue-500/10 transition">Connexion</a>
+            <a href="/login" class="btn-grad px-6 py-2 rounded-full shadow-lg shadow-blue-900/40">Espace Membre</a>
         </div>
     </nav>
 
-    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 relative">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px]"></div>
+    <main class="flex-1 container mx-auto flex flex-col items-center justify-center text-center px-6 py-16 relative">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-700/10 rounded-full blur-[120px]"></div>
         
-        <div class="relative z-10">
-            <span class="px-4 py-2 rounded-full glass text-sm font-medium text-blue-300 mb-6 inline-block uppercase tracking-widest">Bibliothèque Intelligente</span>
-            <h1 class="text-7xl md:text-8xl font-black mb-8 leading-tight">
-                L'avenir de la <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Lecture Digitale</span>
+        <div class="relative z-10 max-w-4xl">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold mb-8 uppercase tracking-widest">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                <span>Portail Académique Officiel</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                Excellence & <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Savoir Digital</span>
             </h1>
-            <p class="text-slate-400 text-xl max-w-2xl mx-auto mb-12">
-                Accédez à des milliers d'ouvrages, gérez vos emprunts en temps réel et optimisez votre savoir avec notre plateforme nouvelle génération.
+            
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                Bienvenue sur la plateforme documentaire de <span class="text-white font-semibold">SUPMTI Meknès</span>. Explorez nos ressources numériques, thèses et ouvrages spécialisés en ingénierie et management.
             </p>
-            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
-                <a href="/login" class="btn-premium px-12 py-5 rounded-3xl text-xl font-bold">Commencer l'expérience</a>
-                <div class="flex -space-x-4">
-                    <img class="w-12 h-12 rounded-full border-4 border-slate-900" src="https://i.pravatar.cc/100?u=1" alt="user">
-                    <img class="w-12 h-12 rounded-full border-4 border-slate-900" src="https://i.pravatar.cc/100?u=2" alt="user">
-                    <img class="w-12 h-12 rounded-full border-4 border-slate-900" src="https://i.pravatar.cc/100?u=3" alt="user">
-                    <div class="w-12 h-12 rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center text-xs font-bold">+2k</div>
-                </div>
-                <span class="text-slate-500 text-sm font-medium">Rejoignez 2000+ lecteurs</span>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="/login" class="btn-grad w-full sm:w-auto px-10 py-4 rounded-xl font-bold text-lg">
+                    <i class="fas fa-book-open mr-2"></i> Consulter le catalogue
+                </a>
+                <a href="#" class="w-full sm:w-auto px-10 py-4 rounded-xl font-bold text-lg glass-card hover:bg-white/5 transition">
+                    Guide de recherche
+                </a>
             </div>
         </div>
     </main>
 
-    <div class="p-12">
-        <div class="glass max-w-6xl mx-auto rounded-[40px] p-10 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div class="space-y-2">
-                <h3 class="text-4xl font-bold">15,400+</h3>
-                <p class="text-slate-500 font-medium">Livres au catalogue</p>
-            </div>
-            <div class="space-y-2 border-x border-white/10">
-                <h3 class="text-4xl font-bold">98%</h3>
-                <p class="text-slate-500 font-medium">Disponibilité immédiate</p>
-            </div>
-            <div class="space-y-2">
-                <h3 class="text-4xl font-bold">24/7</h3>
-                <p class="text-slate-500 font-medium">Accès numérique</p>
+    <section class="container mx-auto px-6 pb-12">
+        <div class="glass-card rounded-[2rem] p-8 md:p-12 border-white/5 shadow-2xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 divide-y md:divide-y-0 md:divide-x divide-white/10">
+                <div class="text-center md:px-4">
+                    <i class="fas fa-graduation-cap text-blue-500 text-2xl mb-4"></i>
+                    <h3 class="text-3xl font-bold">8,500+</h3>
+                    <p class="text-slate-500 text-sm">Ouvrages Techniques</p>
+                </div>
+                <div class="text-center pt-8 md:pt-0 md:px-4">
+                    <i class="fas fa-laptop-code text-blue-500 text-2xl mb-4"></i>
+                    <h3 class="text-3xl font-bold">2,000+</h3>
+                    <p class="text-slate-500 text-sm">Ressources Numériques</p>
+                </div>
+                <div class="text-center pt-8 md:pt-0 md:px-4">
+                    <i class="fas fa-users text-blue-500 text-2xl mb-4"></i>
+                    <h3 class="text-3xl font-bold">1,200+</h3>
+                    <p class="text-slate-500 text-sm">Étudiants Actifs</p>
+                </div>
+                <div class="text-center pt-8 md:pt-0 md:px-4">
+                    <i class="fas fa-clock text-blue-500 text-2xl mb-4"></i>
+                    <h3 class="text-3xl font-bold">24/7</h3>
+                    <p class="text-slate-500 text-sm">Accès E-learning</p>
+                </div>
             </div>
         </div>
-    </div>
+        
+        <footer class="mt-12 text-center text-slate-600 text-sm">
+            <p>&copy; 2024 SUPMTI Meknès - Système de Gestion de Bibliothèque (SGB)</p>
+            <p class="mt-2 italic font-serif">"Innover pour réussir"</p>
+        </footer>
+    </section>
 
 </body>
 </html>

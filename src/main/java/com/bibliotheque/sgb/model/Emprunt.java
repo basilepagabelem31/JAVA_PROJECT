@@ -7,6 +7,9 @@ import java.util.Date;
 @Entity
 @Table(name = "emprunts")
 public class Emprunt {
+	
+	
+	
 
 	
     @Id
